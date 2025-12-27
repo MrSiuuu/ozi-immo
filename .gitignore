@@ -1,7 +1,13 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# ============================================================================
+# OZ IMMO - .gitignore
+# ============================================================================
+# Ce fichier ignore tous les fichiers qui ne doivent PAS être versionnés
+# ============================================================================
 
-# dependencies
-/node_modules
+# ============================================================================
+# Dépendances
+# ============================================================================
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -9,33 +15,201 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+# Note: package-lock.json DOIT être commité pour garantir les mêmes versions
+# yarn.lock et pnpm-lock.yaml aussi si vous les utilisez
 
-# testing
-/coverage
-
-# next.js
+# ============================================================================
+# Next.js
+# ============================================================================
 /.next/
 /out/
+/.swc/
+next-env.d.ts
 
-# production
+# ============================================================================
+# Build & Production
+# ============================================================================
 /build
+/dist
+*.tsbuildinfo
 
-# misc
-.DS_Store
-*.pem
+# ============================================================================
+# Variables d'environnement (SENSIBLES - NE JAMAIS COMMITER)
+# ============================================================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
 
-# debug
+# ⚠️ IMPORTANT : .env.local.example DOIT être commité (template)
+# !.env.local.example
+
+# ============================================================================
+# Logs
+# ============================================================================
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
 
-# env files (can opt-in for committing if needed)
-.env*
+# ============================================================================
+# Tests & Coverage
+# ============================================================================
+/coverage
+/.nyc_output
+*.lcov
+.nyc_output
 
-# vercel
+# ============================================================================
+# IDE & Éditeurs
+# ============================================================================
+# VSCode
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# IntelliJ IDEA / WebStorm
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+.vim/
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# ============================================================================
+# Système d'exploitation
+# ============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ============================================================================
+# Fichiers temporaires
+# ============================================================================
+*.tmp
+*.temp
+*.bak
+*.backup
+*.swp
+*.swo
+*~
+.cache/
+.temp/
+tmp/
+temp/
+
+# ============================================================================
+# Déploiement
+# ============================================================================
 .vercel
+.netlify
+.railway
+.turbo
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# ============================================================================
+# Certificats & Clés (SENSIBLES)
+# ============================================================================
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets/
+*.secret
+
+# ============================================================================
+# Base de données locale (si vous en avez)
+# ============================================================================
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# ============================================================================
+# Fichiers de sauvegarde
+# ============================================================================
+*.backup
+*.old
+*.orig
+
+# ============================================================================
+# Fichiers de documentation générés
+# ============================================================================
+/docs/.next/
+/docs/build/
+/docs/dist/
+
+# ============================================================================
+# Fichiers spécifiques au projet
+# ============================================================================
+# Fichiers de configuration locale (si vous en avez)
+config.local.*
+*.local.*
+
+# Fichiers de debug
+debug.log
+error.log
+
+# ============================================================================
+# Fichiers à COMMITER (exceptions)
+# ============================================================================
+# Ces fichiers DOIVENT être versionnés :
+# !.env.local.example
+# !README.md
+# !package.json
+# !tsconfig.json
+# !next.config.ts
+# !tailwind.config.*
+# !postcss.config.*
+# !eslint.config.*
+# !.prettierrc.*
+# !.prettierignore
+# !database/*.sql (scripts SQL)
